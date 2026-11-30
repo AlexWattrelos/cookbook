@@ -3,18 +3,250 @@
   "title": "Fajitas",
   "image": "images/fajitas.jpg",
   "course": "main",
-  "status": "empty",
+  "status": "draft",
   "starred": true,
-  "tags": [],
-  "servings": null,
+  "tags": [
+    "chicken",
+    "easy"
+  ],
+  "servings": 4,
   "yield": null,
   "time": {
-    "active": null,
-    "total": null
+    "active": 25,
+    "total": 40
   },
   "ahead": null,
-  "notes": [],
+  "notes": [
+    "Use thighs, not breast: they stay juicy at the high heat that browns them.",
+    "3 tbsp of fajita spice mix is about one sachet.",
+    "The pickled onions keep about a week in the jar in the fridge: make a double batch.",
+    "Left out on purpose: fresh salsa, and charring the tortillas in a pan (they cool too fast; the microwave keeps them soft)."
+  ],
   "source": null,
-  "ingredients": [],
-  "steps": []
+  "ingredients": [
+    {
+      "id": "salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "name": "salt",
+      "prep": null,
+      "category": "staple"
+    },
+    {
+      "id": "lime-pickle",
+      "amount": 2,
+      "unit": null,
+      "name": "lime",
+      "prep": "juiced",
+      "category": "produce"
+    },
+    {
+      "id": "red-onion",
+      "amount": 1,
+      "unit": null,
+      "name": "red onion",
+      "prep": "halved and thinly sliced",
+      "category": "produce"
+    },
+    {
+      "id": "spice-mix",
+      "amount": 3,
+      "unit": "tbsp",
+      "name": "fajita spice mix",
+      "prep": null,
+      "category": "pantry"
+    },
+    {
+      "id": "oil-marinade",
+      "amount": 2,
+      "unit": "tbsp",
+      "name": "neutral oil",
+      "prep": null,
+      "category": "pantry"
+    },
+    {
+      "id": "garlic",
+      "amount": 2,
+      "unit": null,
+      "name": "garlic clove",
+      "prep": "grated",
+      "category": "produce"
+    },
+    {
+      "id": "lime-marinade",
+      "amount": 1,
+      "unit": null,
+      "name": "lime",
+      "prep": "zested, then juiced",
+      "category": "produce"
+    },
+    {
+      "id": "chicken",
+      "amount": 800,
+      "unit": "g",
+      "name": "boneless skinless chicken thighs",
+      "prep": null,
+      "category": "meat-fish"
+    },
+    {
+      "id": "creme-fraiche",
+      "amount": 200,
+      "unit": "g",
+      "name": "crème fraîche",
+      "prep": null,
+      "category": "fridge"
+    },
+    {
+      "id": "oil-veg",
+      "amount": 1,
+      "unit": "tbsp",
+      "name": "neutral oil",
+      "prep": null,
+      "category": "pantry"
+    },
+    {
+      "id": "red-pepper",
+      "amount": 400,
+      "unit": "g",
+      "name": "red peppers",
+      "prep": "in 1 cm strips",
+      "category": "produce"
+    },
+    {
+      "id": "onion",
+      "amount": 2,
+      "unit": null,
+      "name": "onion",
+      "prep": "halved and thinly sliced",
+      "category": "produce"
+    },
+    {
+      "id": "tortillas",
+      "amount": 12,
+      "unit": null,
+      "name": "flour tortilla",
+      "prep": null,
+      "category": "bakery"
+    },
+    {
+      "id": "guacamole",
+      "amount": null,
+      "unit": null,
+      "name": "guacamole",
+      "prep": null,
+      "category": "fridge"
+    },
+    {
+      "id": "gruyere",
+      "amount": 150,
+      "unit": "g",
+      "name": "Gruyère",
+      "prep": "grated",
+      "category": "fridge"
+    },
+    {
+      "id": "coriander",
+      "amount": 20,
+      "unit": "g",
+      "name": "fresh coriander",
+      "prep": "leaves picked",
+      "category": "produce"
+    },
+    {
+      "id": "lime-wedges",
+      "amount": 1,
+      "unit": null,
+      "name": "lime",
+      "prep": "cut into wedges",
+      "category": "produce"
+    },
+    {
+      "id": "feta",
+      "amount": 100,
+      "unit": "g",
+      "name": "feta",
+      "prep": "crumbled",
+      "category": "fridge"
+    }
+  ],
+  "steps": [
+    {
+      "section": "Pickled onions",
+      "cue": "Pickle the onion",
+      "text": "In a jar, mix {salt}, {lime-pickle} and {red-onion}. Close, shake and leave until pink and softened, shaking once more.",
+      "timer": 30
+    },
+    {
+      "section": "Chicken and vegetables",
+      "cue": "Make the marinade",
+      "text": "Meanwhile, mix {spice-mix}, {oil-marinade}, {garlic} and {lime-marinade} in a bowl. Keep the zest aside for the crème fraîche.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Marinate the chicken",
+      "text": "Add {chicken} and turn to coat.",
+      "timer": 15
+    },
+    {
+      "section": null,
+      "cue": "Flavour the cream",
+      "text": "Meanwhile, stir the lime zest into {creme-fraiche}. Season with salt.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Heat the pan",
+      "text": "Heat your heaviest large pan over medium-high heat until very hot.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Sear the chicken",
+      "text": "Lay the chicken in the pan in one layer with space between the pieces, in two batches if needed. Sear without moving until deeply browned underneath.",
+      "timer": 5
+    },
+    {
+      "section": null,
+      "cue": "Finish the chicken",
+      "text": "Turn and cook until browned and the juices run clear.",
+      "timer": 4
+    },
+    {
+      "section": null,
+      "cue": "Rest the chicken",
+      "text": "Move the chicken to a board to rest. Keep the pan on the heat without cleaning it.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Cook the vegetables",
+      "text": "In the same pan, add {oil-veg}, {red-pepper} and {onion}. Cook over high heat, stirring now and then, until soft with charred edges.",
+      "timer": 6
+    },
+    {
+      "section": "Serving",
+      "cue": "Warm the tortillas",
+      "text": "Meanwhile, wrap {tortillas} in a damp paper towel. Microwave 1 min, until hot and soft, and keep them wrapped in a dry tea towel.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Slice and toss",
+      "text": "Slice the chicken into strips. Toss with the vegetables and the juices from the board.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Serve",
+      "text": "Put on the table: chicken and vegetables in the pan, tortillas in their towel, pickled onions, lime crème fraîche, {guacamole}, {gruyere}, {coriander}, {lime-wedges}.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Add the feta",
+      "text": "Optional: put {feta} on the table next to the Gruyère.",
+      "timer": null
+    }
+  ]
 }
