@@ -29,8 +29,7 @@
     { "id": "nutmeg", "amount": 1, "unit": "pinch", "name": "ground nutmeg", "prep": null, "category": "pantry" },
     { "id": "creme-fraiche", "amount": 150, "unit": "g", "name": "crème fraîche", "prep": null, "category": "fridge" },
     { "id": "gruyere-mix", "amount": 150, "unit": "g", "name": "gruyère", "prep": "grated", "category": "fridge" },
-    { "id": "gruyere-top", "amount": 80, "unit": "g", "name": "gruyère", "prep": "grated", "category": "fridge" },
-    { "id": "butter-dish", "amount": 10, "unit": "g", "name": "butter", "prep": null, "category": "fridge" }
+    { "id": "gruyere-top", "amount": 80, "unit": "g", "name": "gruyère", "prep": "grated", "category": "fridge" }
   ],
   "steps": [
     { "section": null, "cue": "Heat the oven", "text": "Preheat the oven to 200 °C fan.", "timer": null },
@@ -39,7 +38,7 @@
     { "section": null, "cue": "Make the béchamel", "text": "Meanwhile, put {milk}, {butter-sauce}, {flour} and {nutmeg} in the TM7 bowl. TM7: 8 min / 90 °C / speed 4", "timer": null },
     { "section": null, "cue": "Finish the sauce", "text": "Add {creme-fraiche} and {gruyere-mix}. TM7: 20 sec / speed 3", "timer": null },
     { "section": null, "cue": "Season the sauce", "text": "Season with pepper, then taste. Add salt only if needed and keep it light: the lardons bring plenty.", "timer": null },
-    { "section": null, "cue": "Assemble", "text": "Grease a baking dish with {butter-dish}. Drain the pasta and mix it in the dish with the lardons, their fat and the béchamel.", "timer": null },
+    { "section": null, "cue": "Assemble", "text": "Drain the pasta and mix it in a baking dish with the lardons, their fat and the béchamel.", "timer": null },
     { "section": null, "cue": "Top with cheese", "text": "Scatter {gruyere-top} over the top.", "timer": null },
     { "section": null, "cue": "Bake", "text": "Bake until golden on top.", "timer": 15 },
     { "section": null, "cue": "Rest", "text": "Let it rest out of the oven until the sauce thickens.", "timer": 5 }
