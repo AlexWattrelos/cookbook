@@ -67,7 +67,7 @@
       "amount": 500,
       "unit": "g",
       "name": "mascarpone",
-      "prep": null,
+      "prep": "cold",
       "category": "fridge"
     },
     {
@@ -114,8 +114,14 @@
     },
     {
       "section": null,
+      "cue": "Loosen the mascarpone",
+      "text": "In another bowl, whisk a pinch of salt and {mascarpone} until just smooth. Whisk in a quarter of the zabaione.",
+      "timer": null
+    },
+    {
+      "section": null,
       "cue": "Fold it together",
-      "text": "In another bowl, loosen cold {mascarpone} and a pinch of salt with a spatula. Fold in the cooled zabaione in two additions, then the whipped cream, without overworking it.",
+      "text": "Fold in the rest of the zabaione, then the whipped cream, without overworking it.",
       "timer": null
     },
     {
