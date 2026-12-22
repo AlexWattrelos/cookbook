@@ -34,11 +34,11 @@
       "category": "fridge"
     },
     {
-      "id": "lardons",
+      "id": "bacon",
       "amount": 200,
       "unit": "g",
-      "name": "smoked lardons",
-      "prep": null,
+      "name": "sliced smoked bacon",
+      "prep": "cut into 1 cm strips",
       "category": "meat-fish"
     },
     {
@@ -92,7 +92,7 @@
   ],
   "steps": [
     {
-      "section": "Crust and lardons",
+      "section": "Crust and bacon",
       "cue": "Turn the oven on",
       "text": "Put a baking tray on a low rack and heat the oven to 190 °C fan.",
       "timer": null
@@ -111,8 +111,8 @@
     },
     {
       "section": null,
-      "cue": "Brown the lardons",
-      "text": "Meanwhile, put {lardons} in a cold dry pan over medium heat and cook until well browned. Drain on paper towels.",
+      "cue": "Brown the bacon",
+      "text": "Meanwhile, fill a cold dry pan with {bacon} and cook over medium heat until golden but still bendy. Pour off the fat and drain on paper towels.",
       "timer": null
     },
     {
@@ -136,13 +136,13 @@
     {
       "section": "Filling",
       "cue": "Whisk the custard",
-      "text": "In a bowl, whisk until smooth: {eggs}, {milk}, {cream}, {mustard} and {nutmeg}. Add black pepper but no salt: the lardons and cheese bring enough.",
+      "text": "In a bowl, whisk until smooth: {eggs}, {milk}, {cream}, {mustard} and {nutmeg}. Add black pepper but no salt: the bacon and cheese bring enough.",
       "timer": null
     },
     {
       "section": "Baking",
       "cue": "Fill the crust",
-      "text": "Scatter the lardons over the crust, then half of {cheese}. Pour in the custard and top with the rest of the cheese.",
+      "text": "Scatter the bacon over the crust, then half of {cheese}. Pour in the custard and top with the rest of the cheese.",
       "timer": null
     },
     {
