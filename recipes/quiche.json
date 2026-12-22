@@ -14,7 +14,7 @@
   "yield": "one 26 cm quiche, 6 slices",
   "time": {
     "active": 25,
-    "total": 90
+    "total": 85
   },
   "ahead": null,
   "notes": [
@@ -149,7 +149,7 @@
       "section": null,
       "cue": "Bake",
       "text": "Put the tin back on the hot tray. Bake until golden and set to the centre, 80 °C in the middle on a probe thermometer.",
-      "timer": 35
+      "timer": 28
     },
     {
       "section": null,
