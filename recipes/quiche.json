@@ -14,7 +14,7 @@
   "yield": "one 26 cm quiche, 6 slices",
   "time": {
     "active": 25,
-    "total": 100
+    "total": 90
   },
   "ahead": null,
   "notes": [
@@ -94,7 +94,7 @@
     {
       "section": "Crust and lardons",
       "cue": "Turn the oven on",
-      "text": "Put a baking tray on a low rack and heat the oven to 170 °C fan.",
+      "text": "Put a baking tray on a low rack and heat the oven to 190 °C fan.",
       "timer": null
     },
     {
@@ -119,13 +119,19 @@
       "section": null,
       "cue": "Weigh down the crust",
       "text": "Cover the pastry with baking paper and baking beans. Put the tin on the hot tray and bake until the edges have set.",
-      "timer": 20
+      "timer": 15
     },
     {
       "section": null,
       "cue": "Dry the crust",
       "text": "Lift out the paper and beans. Bake until the base looks dry and golden.",
-      "timer": 10
+      "timer": 5
+    },
+    {
+      "section": null,
+      "cue": "Lower the heat",
+      "text": "Take out the crust. Turn the oven down to 170 °C fan.",
+      "timer": null
     },
     {
       "section": "Filling",
