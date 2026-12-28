@@ -1,6 +1,6 @@
 // Recipe page: renders the recipe named by ?id= and drives servings, checklists and timers.
 import { loadData } from "./data.js";
-import { clock, formatMinutes, ingredientText, linkify, scale } from "./format.js";
+import { clock, formatMinutes, ingredientText, linkify, QUANTITY, quantityParts, scale } from "./format.js";
 
 const SEPARATOR = " · ";
 
@@ -30,13 +30,16 @@ const ingredientById = Object.fromEntries(recipe.ingredients.map(ingredient => [
 // --- HTML pieces -----------------------------------------------------------
 
 const escapeHtml = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const tokens = text => [...text.matchAll(/\{([\w-]+)\}/g)].map(match => match[1]);
+const INGREDIENT = /\{([\w-]+)\}/g;
+const tokens = text => [...text.replace(QUANTITY, "").matchAll(INGREDIENT)].map(match => match[1]);
 
-// Amount and name render together, so the name can follow the scaled amount.
-const ingredientHtml = ({ amount, unit, name }) => amount === null ? escapeHtml(name)
-  : `<span class="amt" data-base="${amount}" data-unit="${unit ?? ""}" data-name="${escapeHtml(name)}"></span>`;
+// Amount and name render together, so the name can follow the scaled amount. The name comes in escaped.
+const amountHtml = ({ amount, unit, name }) => `<span class="amt" data-base="${amount}" data-unit="${unit ?? ""}" data-name="${name}"></span>`;
+const ingredientHtml = ({ amount, unit, name }) => amount === null ? escapeHtml(name) : amountHtml({ amount, unit, name: escapeHtml(name) });
+// Any recipe text, its scaled quantities ({30 piece}, {50 ml}) following the servings like the ingredients do.
+const textHtml = text => escapeHtml(text).replace(QUANTITY, (_, value, rest) => amountHtml(quantityParts(config, value, rest)));
 // Prep in brackets inside a step, after a comma in the mise en place.
-const prepHtml = (ingredient, [open, close]) => ingredient.prep ? `<span class="prep">${open}${escapeHtml(ingredient.prep)}${close}</span>` : "";
+const prepHtml = (ingredient, [open, close]) => ingredient.prep ? `<span class="prep">${open}${textHtml(ingredient.prep)}${close}</span>` : "";
 
 function checkRow(key, html) {
   return `<li><label class="row"><input type="checkbox" data-key="${key}"${read(key) ? " checked" : ""}><span>${html}</span></label></li>`;
@@ -61,7 +64,7 @@ function renderIntro() {
   const time = Object.entries(recipe.time).filter(([, minutes]) => minutes !== null)
     .map(([kind, minutes]) => `${sections[kind]} ${formatMinutes(config, minutes)}`);
   if (recipe.ahead) time.push(`${sections.ahead}: ${recipe.ahead}`);
-  const notes = recipe.notes.length ? `<ul class="notes">${recipe.notes.map(note => `<li>${linkify(escapeHtml(note))}</li>`).join("")}</ul>` : "";
+  const notes = recipe.notes.length ? `<ul class="notes">${recipe.notes.map(note => `<li>${linkify(textHtml(note))}</li>`).join("")}</ul>` : "";
   return `<p class="meta">${escapeHtml(tags)}</p><p class="meta">${escapeHtml(time.join(SEPARATOR))}</p>${notes}`;
 }
 
@@ -88,7 +91,7 @@ function renderMise() {
 function renderSteps() {
   const seen = new Set();
   return recipe.steps.map((step, index) => {
-    const text = escapeHtml(step.text).replace(/\{([\w-]+)\}/g, (_, id) => {
+    const text = textHtml(step.text).replace(INGREDIENT, (_, id) => {
       const first = !seen.has(id);
       seen.add(id);
       return `<span class="ing">${ingredientHtml(ingredientById[id])}</span>` + (first ? prepHtml(ingredientById[id], [" (", ")"]) : "");
@@ -171,7 +174,7 @@ $("bar-title").textContent = recipe.title;
 $("back").textContent = LABELS.app;
 $("intro").innerHTML = renderIntro();
 $("cook").textContent = LABELS.cook;
-$("yield").textContent = recipe.yield ?? "";
+$("yield").innerHTML = textHtml(recipe.yield ?? "");
 $("yield").hidden = recipe.yield === null;
 for (const key of ["shopping", "mise", "steps"]) $(key + "-heading").textContent = config.sections[key];
 $("shopping").innerHTML = renderShopping();

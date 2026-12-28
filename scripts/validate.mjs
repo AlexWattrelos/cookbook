@@ -4,6 +4,7 @@ import Ajv from "ajv";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { QUANTITY, quantityParts } from "../app/format.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const readJson = path => JSON.parse(readFileSync(join(root, path), "utf8"));
@@ -36,6 +37,10 @@ const referencePattern = /\{([^}]*)\}/g;
 
 // Mirrors plural() in app/format.js: the word it pluralises is the one before " of ", else the last.
 const countWord = name => name.split(" of ")[0].split(" ").at(-1);
+const readsPlural = name => !(name in config.plurals) && countWord(name).endsWith("s");
+
+// What is left in braces once the scaled quantities ({30 piece}, {50 ml}) are set aside: ingredient ids.
+const references = text => [...text.replace(QUANTITY, "").matchAll(referencePattern)].map(match => match[1]);
 
 export function recipeErrors(recipe, filename) {
   if (!validateShape(recipe)) return validateShape.errors.map(shapeError);
@@ -52,7 +57,7 @@ export function recipeErrors(recipe, filename) {
 
   for (const id of new Set(ids.filter((id, index) => ids.indexOf(id) !== index))) errors.push(`ingredient id "${id}" is used twice`);
 
-  const referenced = new Set(steps.flatMap(step => [...step.text.matchAll(referencePattern)].map(match => match[1])));
+  const referenced = new Set(steps.flatMap(step => references(step.text)));
   for (const id of referenced) if (!ids.includes(id)) errors.push(`a step references {${id}} but no ingredient has that id`);
   for (const id of ids) if (!referenced.has(id)) errors.push(`ingredient "${id}" is never referenced in a step`);
 
@@ -64,8 +69,17 @@ export function recipeErrors(recipe, filename) {
 
   for (const { id, amount, unit, name } of ingredients) {
     if (amount === null && unit !== null) errors.push(`ingredient "${id}" has no amount, so its unit must be null`);
-    if (amount !== null && unit === null && !(name in config.plurals) && countWord(name).endsWith("s")) {
+    if (amount !== null && unit === null && readsPlural(name)) {
       errors.push(`count item "${id}" needs a singular name; "${name}" reads as a plural (add it to config.plurals if it is not)`);
+    }
+  }
+
+  // Only steps name ingredients; the other texts may hold scaled quantities and nothing else in braces.
+  const otherTexts = [["yield", recipe.yield], ...recipe.notes.map(note => ["notes", note]), ...ingredients.map(({ id, prep }) => [`prep of "${id}"`, prep])];
+  for (const [where, text] of otherTexts) for (const id of references(text ?? "")) errors.push(`${where}: {${id}} is not a scaled quantity, and only steps name ingredients`);
+  for (const text of [...otherTexts.map(([, text]) => text ?? ""), ...steps.map(step => step.text)]) {
+    for (const [token, value, rest] of text.matchAll(QUANTITY)) {
+      if (readsPlural(quantityParts(config, value, rest).name)) errors.push(`scaled quantity ${token} needs a singular name`);
     }
   }
   return errors;

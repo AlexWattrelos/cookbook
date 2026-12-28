@@ -85,3 +85,22 @@ test("mains and sides need a main-ingredient tag", () => {
   assertSingleError(errorsAfter(recipe => { dropRedMeat(recipe); recipe.course = "side"; }), /a side needs a main-ingredient tag/);
   assert.deepEqual(errorsAfter(recipe => { dropRedMeat(recipe); recipe.course = "sauce"; }), []);
 });
+
+test("scaled quantities are allowed in yield, notes, prep and steps", () => {
+  assert.deepEqual(errorsAfter(recipe => {
+    recipe.yield = "{1 pot}, {4 bowl}";
+    recipe.notes.push("Keep {500 ml} of broth for the next day.");
+    ingredient(recipe, "onion").prep = "{1} halved, {1} whole";
+    recipe.steps[0].text += " Skim {2} or {3 time}.";
+  }), []);
+});
+
+test("a scaled quantity needs a singular name", () => {
+  assertSingleError(errorsAfter(recipe => { recipe.yield = "{4 bowls}"; }), /scaled quantity \{4 bowls\} needs a singular name/);
+});
+
+test("only steps name ingredients", () => {
+  assertSingleError(errorsAfter(recipe => { recipe.yield = "enough for {chuck}"; }), /yield: \{chuck\} is not a scaled quantity/);
+  assertSingleError(errorsAfter(recipe => { recipe.notes.push("Use {4 bowl} and {salt}."); }), /notes: \{salt\} is not a scaled quantity/);
+  assertSingleError(errorsAfter(recipe => { ingredient(recipe, "onion").prep = "halved, with {salt}"; }), /prep of "onion": \{salt\} is not a scaled quantity/);
+});

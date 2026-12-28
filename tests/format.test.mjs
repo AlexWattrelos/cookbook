@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { clock, formatAmount, formatMinutes, ingredientText, linkify, plural, scale } from "../app/format.js";
+import { clock, formatAmount, formatMinutes, ingredientText, linkify, plural, QUANTITY, quantityParts, scale } from "../app/format.js";
 
 const config = JSON.parse(readFileSync(new URL("../config.json", import.meta.url), "utf8"));
 const amount = (value, unit = null) => formatAmount(config, value, unit);
@@ -81,4 +81,42 @@ test("linkify turns URLs in escaped text into links named by their site", () => 
     linkify("More ideas: https://www.youtube.com/watch?v=mp4Il5rC7AQ&amp;t=1134s"),
     'More ideas: <a href="https://www.youtube.com/watch?v=mp4Il5rC7AQ&amp;t=1134s" target="_blank" rel="noopener">youtube.com</a>');
   assert.equal(linkify("Keeps 2 days in the fridge."), "Keeps 2 days in the fridge.");
+});
+
+test("counts from 10 up show whole, below they keep their fractions", () => {
+  assert.equal(amount(37.5), "38");
+  assert.equal(amount(22.4), "22");
+  assert.equal(amount(7.5), "7½");
+});
+
+test("a count that rounds to 1 stays singular", () => {
+  assert.equal(ingredientText(config, 1.125, null, "onion"), "1 onion");
+  assert.equal(ingredientText(config, 1.25, null, "onion"), "1¼ onions");
+});
+
+test("an amount without a name is the amount alone", () => {
+  assert.equal(ingredientText(config, 100, "ml", ""), "100 ml");
+  assert.equal(ingredientText(config, 8, null, ""), "8");
+});
+
+test("a scaled quantity is an amount with a unit, a count name or nothing", () => {
+  const parts = text => [...text.matchAll(QUANTITY)].map(([, value, rest]) => quantityParts(config, value, rest));
+  assert.deepEqual(parts("ladle {50 ml} of the pasta water"), [{ amount: 50, unit: "ml", name: "" }]);
+  assert.deepEqual(parts("~{30 piece}"), [{ amount: 30, unit: null, name: "piece" }]);
+  assert.deepEqual(parts("{4} to {5 galette}"), [{ amount: 4, unit: null, name: "" }, { amount: 5, unit: null, name: "galette" }]);
+  assert.deepEqual(parts("whisk in {2.25 tsp} baking powder"), [{ amount: 2.25, unit: "tsp", name: "" }]);
+  assert.deepEqual(parts("Add {salt} and {parsley-stems}."), []);
+});
+
+test("a scaled quantity follows the servings like an ingredient", () => {
+  const shown = (text, servings, base) => text.replace(QUANTITY, (_, value, rest) => {
+    const { amount, unit, name } = quantityParts(config, value, rest);
+    return ingredientText(config, scale(amount, servings, base), unit, name);
+  });
+  assert.equal(shown("~{30 piece}", 8, 4), "~60 pieces");
+  assert.equal(shown("~{30 piece}", 5, 4), "~38 pieces");
+  assert.equal(shown("{1 quiche} of 26 cm, {6 slice}", 12, 6), "2 quiches of 26 cm, 12 slices");
+  assert.equal(shown("{1 quiche} of 26 cm, {6 slice}", 6, 6), "1 quiche of 26 cm, 6 slices");
+  assert.equal(shown("{1 gratin dish} of 20×30 cm", 8, 4), "2 gratin dishes of 20×30 cm");
+  assert.equal(shown("~{350 ml}, for {1000 g} turbot", 8, 4), "~700 ml, for 2 kg turbot");
 });

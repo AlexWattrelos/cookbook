@@ -292,7 +292,8 @@
       "min": 1
     },
     "count": {
-      "fractions": true
+      "fractions": true,
+      "wholeFrom": 10
     }
   },
   "fractions": [
@@ -320,6 +321,7 @@
   "little": "a little",
   "plurals": {
     "leaf": "leaves",
+    "dish": "dishes",
     "potato": "potatoes",
     "tomato": "tomatoes",
     "radish": "radishes",

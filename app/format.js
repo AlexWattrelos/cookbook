@@ -20,6 +20,8 @@ export function formatAmount(config, amount, unit) {
     text = clean(Math.round(amount / step) * step, 1);
   } else if (rules.integer) {
     text = String(Math.max(rules.min, Math.round(amount)));
+  } else if (amount >= rules.wholeFrom) {
+    text = String(Math.round(amount));
   } else {
     text = fraction(config, amount);
   }
@@ -35,10 +37,21 @@ export function plural(config, name) {
   return name.slice(0, cut).replace(/\S+$/, word => irregular[word] ?? word + "s") + name.slice(cut);
 }
 
-// The scaled amount followed by the name; count items take the plural above 1 ("½ onion", "1½ onions").
+// The scaled amount followed by the name, if any; count items take the plural above 1 ("½ onion", "1½ onions").
 export function ingredientText(config, amount, unit, name) {
   const text = formatAmount(config, amount, unit);
-  return `${text} ${!unit && amount > 1 ? plural(config, name) : name}`;
+  if (!name) return text;
+  return `${text} ${!unit && amount > 1 && text !== "1" ? plural(config, name) : name}`;
+}
+
+// A number that follows the servings without being an ingredient, written inside a recipe's text:
+// {50 ml}, {30 piece}, {8}. It scales, rounds and pluralises like an ingredient amount.
+export const QUANTITY = /\{(\d+(?:\.\d+)?)(?: ([^{}]+))?\}/g;
+
+// What follows the number is a unit or the singular name of what is counted.
+export function quantityParts(config, value, rest = "") {
+  const unit = rest !== "count" && rest in config.units ? rest : null;
+  return { amount: +value, unit, name: unit ? "" : rest };
 }
 
 export function formatMinutes(config, minutes) {
