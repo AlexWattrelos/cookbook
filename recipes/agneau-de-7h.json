@@ -13,7 +13,7 @@
     "guests"
   ],
   "servings": 8,
-  "yield": "one 2 kg leg",
+  "yield": "{1 leg} of 2 kg",
   "time": {
     "active": 60,
     "total": 425

@@ -13,7 +13,7 @@
     "apero"
   ],
   "servings": 4,
-  "yield": "~30 pieces",
+  "yield": "~{30 piece}",
   "time": {
     "active": 30,
     "total": 55
@@ -158,7 +158,7 @@
     {
       "section": null,
       "cue": "Shape the gougères",
-      "text": "Spoon 4 cm mounds onto two trays lined with baking paper, 4 cm apart. Smooth the points with a finger dipped in water so they do not burn.",
+      "text": "Spoon 4 cm mounds onto {2 tray} lined with baking paper, 4 cm apart. Smooth the points with a finger dipped in water so they do not burn.",
       "timer": null
     },
     {

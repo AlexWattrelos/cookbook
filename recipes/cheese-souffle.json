@@ -12,15 +12,15 @@
     "guests"
   ],
   "servings": 2,
-  "yield": "6 ramekins",
+  "yield": "{6 ramekin}",
   "time": {
     "active": 25,
     "total": 40
   },
   "ahead": null,
   "notes": [
-    "Serves 5 to 6 as a starter, 2 as a main.",
-    "Bake 17 min for a more set centre. One 1 l soufflé dish instead of the ramekins: 25 min."
+    "Serves {5} to {6} as a starter, {2} as a main.",
+    "Bake 17 min for a more set centre. {1 soufflé dish} of 1 l instead of the ramekins: 25 min."
   ],
   "source": null,
   "ingredients": [

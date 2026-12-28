@@ -11,7 +11,7 @@
     "guests"
   ],
   "servings": 2,
-  "yield": "one 1 kg chicken",
+  "yield": "{1 chicken} of 1 kg",
   "time": {
     "active": 40,
     "total": 90

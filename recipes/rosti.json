@@ -10,7 +10,7 @@
     "swiss"
   ],
   "servings": 4,
-  "yield": "one 24 cm rösti",
+  "yield": "{1 rösti} of 24 cm",
   "time": {
     "active": 10,
     "total": 30
@@ -119,7 +119,7 @@
     {
       "section": null,
       "cue": "Serve",
-      "text": "Slide onto a warm plate and cut into 4 wedges. Put the bacon and a fried egg on top of each wedge if you made them.",
+      "text": "Slide onto a warm plate and cut into {4 wedge}. Put the bacon and a fried egg on top of each wedge if you made them.",
       "timer": null
     }
   ]

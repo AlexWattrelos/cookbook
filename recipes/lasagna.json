@@ -13,7 +13,7 @@
     "guests"
   ],
   "servings": 12,
-  "yield": "one 23×33 cm tray and a small one",
+  "yield": "{1 tray} of 23×33 cm and {1 small one}",
   "time": {
     "active": 40,
     "total": 90

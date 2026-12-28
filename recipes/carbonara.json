@@ -120,13 +120,13 @@
     {
       "section": null,
       "cue": "Make the cream",
-      "text": "Once the pasta has cooked 3 min, ladle 50 ml of the pasta water into the TM7 bowl and pour in the fat with its pepper. Cook until thick, smooth and glossy, like a custard. TM7: 5 min / 65 °C / speed 3",
+      "text": "Once the pasta has cooked 3 min, ladle {50 ml} of the pasta water into the TM7 bowl and pour in the fat with its pepper. Cook until thick, smooth and glossy, like a custard. TM7: 5 min / 65 °C / speed 3",
       "timer": null
     },
     {
       "section": null,
       "cue": "Reserve and drain",
-      "text": "Scoop out 100 ml of the pasta water and set it aside. Drain the pasta and return it to the empty pot, off the heat.",
+      "text": "Scoop out {100 ml} of the pasta water and set it aside. Drain the pasta and return it to the empty pot, off the heat.",
       "timer": null
     },
     {

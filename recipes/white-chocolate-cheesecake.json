@@ -10,7 +10,7 @@
     "guests"
   ],
   "servings": 12,
-  "yield": "one 23 cm cheesecake, 12 slices",
+  "yield": "{1 cheesecake} of 23 cm, {12 slice}",
   "time": {
     "active": 35,
     "total": 210

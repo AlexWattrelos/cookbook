@@ -10,7 +10,7 @@
     "french"
   ],
   "servings": 4,
-  "yield": "~350 ml, for 1 kg turbot",
+  "yield": "~{350 ml}, for {1000 g} turbot",
   "time": {
     "active": 10,
     "total": 25

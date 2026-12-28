@@ -11,14 +11,14 @@
     "guests"
   ],
   "servings": 8,
-  "yield": "8 nests, 9 cm across",
+  "yield": "{8 nest}, 9 cm across",
   "time": {
     "active": 45,
     "total": 120
   },
   "ahead": null,
   "notes": [
-    "4 large whites weigh about 140 g.",
+    "{4} large whites weigh about {140 g}.",
     "Unfilled shells keep 2 days in an airtight box at room temperature. Do not refrigerate them.",
     "On a humid or rainy day, bake 5 min longer."
   ],
@@ -147,7 +147,7 @@
     {
       "section": null,
       "cue": "Prepare the tray",
-      "text": "Line a large tray with baking paper. Draw 8 circles of 8 cm on the paper, then flip it over.",
+      "text": "Line a large tray with baking paper. Draw {8 circle} of 8 cm on the paper, then flip it over.",
       "timer": null
     },
     {

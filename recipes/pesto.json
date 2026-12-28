@@ -10,7 +10,7 @@
     "italian"
   ],
   "servings": 4,
-  "yield": "~250 ml, for 400 g pasta",
+  "yield": "~{250 ml}, for {400 g} pasta",
   "time": {
     "active": 10,
     "total": 10

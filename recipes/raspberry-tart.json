@@ -13,7 +13,7 @@
     "guests"
   ],
   "servings": 8,
-  "yield": "one 24 cm tart, 8 slices",
+  "yield": "{1 tart} of 24 cm, {8 slice}",
   "time": {
     "active": 60,
     "total": 200
@@ -70,7 +70,7 @@
       "amount": 4,
       "unit": null,
       "name": "egg",
-      "prep": "1 whole, 3 separated",
+      "prep": "{1} whole, {3} separated",
       "category": "eggs"
     },
     {

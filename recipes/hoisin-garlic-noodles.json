@@ -150,7 +150,7 @@
     {
       "section": null,
       "cue": "Finish the sauce",
-      "text": "Drain the noodles, keeping 120 ml of the cooking water aside. Whisk it into the sauce.",
+      "text": "Drain the noodles, keeping {120 ml} of the cooking water aside. Whisk it into the sauce.",
       "timer": null
     },
     {
