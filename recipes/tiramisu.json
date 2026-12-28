@@ -172,8 +172,14 @@
     },
     {
       "section": "Serving",
+      "cue": "Take the chill off",
+      "text": "Take the tiramisu out of the fridge and leave it on the counter.",
+      "timer": 10
+    },
+    {
+      "section": null,
       "cue": "Dust and serve",
-      "text": "Take the tiramisu out of the fridge just before serving, so the slices hold. Sift the rest of the cocoa over the top.",
+      "text": "Just before serving, sift the rest of the cocoa over the top.",
       "timer": null
     },
     {
