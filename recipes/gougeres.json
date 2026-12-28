@@ -12,22 +12,28 @@
     "guests",
     "apero"
   ],
-  "servings": 4,
-  "yield": "~{30 piece}",
+  "servings": 12,
+  "yield": "~{60 piece}, {3 tray}",
   "time": {
-    "active": 30,
-    "total": 55
+    "active": 35,
+    "total": 75
   },
-  "ahead": null,
+  "ahead": "Can be shaped up to 24 h ahead and kept raw, covered, in the fridge. Bake straight from the fridge.",
   "notes": [
-    "Keeps warm in the oven at 80 °C conventional for up to 45 min.",
-    "Freezes 1 month fully baked; recrisp 6 min at 180 °C conventional from frozen."
+    "Put the first two trays in the oven 30 min before guests arrive, and the last one when those come out.",
+    "Raw puffs keep 2 h at most at room temperature, because of the egg. Beyond that, use the fridge.",
+    "If they come out flat, use less egg next time: a dough slightly too stiff still puffs, a loose one spreads.",
+    "Baked puffs keep warm at 80 °C fan for up to 45 min.",
+    "Smoky variation: Comté instead of Gruyère, and {1 tsp} of smoked paprika instead of nutmeg.",
+    "Mustard variation: beat {1 tbsp} of Dijon mustard into the eggs.",
+    "Blue cheese variation: replace {60 g} of the Gruyère with crumbled Roquefort and leave out the salt.",
+    "Goat's cheese variation: replace {80 g} of the Gruyère with fresh goat's cheese and add {2 tbsp} of chopped chives. The dough is wetter, so expect to use less egg."
   ],
   "source": null,
   "ingredients": [
     {
       "id": "water",
-      "amount": 120,
+      "amount": 180,
       "unit": "ml",
       "name": "water",
       "prep": null,
@@ -35,7 +41,7 @@
     },
     {
       "id": "milk",
-      "amount": 120,
+      "amount": 180,
       "unit": "ml",
       "name": "milk",
       "prep": null,
@@ -43,7 +49,7 @@
     },
     {
       "id": "butter",
-      "amount": 100,
+      "amount": 150,
       "unit": "g",
       "name": "butter",
       "prep": null,
@@ -51,7 +57,7 @@
     },
     {
       "id": "salt",
-      "amount": 1,
+      "amount": 0.75,
       "unit": "tsp",
       "name": "salt",
       "prep": null,
@@ -59,7 +65,7 @@
     },
     {
       "id": "nutmeg",
-      "amount": 1,
+      "amount": 2,
       "unit": "pinch",
       "name": "ground nutmeg",
       "prep": null,
@@ -67,7 +73,7 @@
     },
     {
       "id": "pepper",
-      "amount": 0.5,
+      "amount": 0.75,
       "unit": "tsp",
       "name": "black pepper",
       "prep": "freshly ground",
@@ -75,7 +81,7 @@
     },
     {
       "id": "flour",
-      "amount": 160,
+      "amount": 240,
       "unit": "g",
       "name": "flour",
       "prep": null,
@@ -83,7 +89,7 @@
     },
     {
       "id": "egg",
-      "amount": 4,
+      "amount": 6,
       "unit": null,
       "name": "egg",
       "prep": "beaten",
@@ -91,7 +97,7 @@
     },
     {
       "id": "gruyere",
-      "amount": 130,
+      "amount": 200,
       "unit": "g",
       "name": "Gruyère",
       "prep": "finely grated",
@@ -99,7 +105,7 @@
     },
     {
       "id": "parmesan",
-      "amount": 70,
+      "amount": 100,
       "unit": "g",
       "name": "Parmesan",
       "prep": "finely grated",
@@ -109,14 +115,8 @@
   "steps": [
     {
       "section": null,
-      "cue": "Heat the oven",
-      "text": "Preheat the oven to 210 °C conventional, no fan, with racks in the upper and lower thirds.",
-      "timer": null
-    },
-    {
-      "section": null,
-      "cue": "Start the panade",
-      "text": "Put {water}, {milk}, {butter}, {salt}, {nutmeg} and {pepper} in the TM7 bowl. Heat until fully melted and just bubbling. TM7: 5 min / 98 °C / speed 1",
+      "cue": "Start the dough",
+      "text": "Put {water}, {milk}, {butter}, {salt}, {nutmeg} and {pepper} in the TM7 bowl. Heat until the butter has melted and the liquid is just bubbling. TM7: 7 min / 98 °C / speed 1",
       "timer": null
     },
     {
@@ -128,80 +128,80 @@
     {
       "section": null,
       "cue": "Dry the dough",
-      "text": "Cook until the dough forms a smooth ball pulling from the sides and leaves a thin film on the bowl. TM7: 3 min / 100 °C / speed 3",
+      "text": "Cook until the dough forms a smooth ball and leaves a thin film on the bowl. TM7: 4 min / 100 °C / speed 3",
       "timer": null
     },
     {
       "section": null,
-      "cue": "Cool slightly",
-      "text": "Mix without heat to bring the dough below about 60 °C, so the eggs will not scramble. TM7: 1 min / speed 3",
-      "timer": null
+      "cue": "Cool the dough",
+      "text": "Take off the lid and spread the dough up the sides of the bowl. Leave until warm but no longer hot, below 60 °C.",
+      "timer": 10
     },
     {
       "section": null,
-      "cue": "Work in the eggs",
-      "text": "Add {egg} in 3 additions, mixing after each, keeping back the last few spoonfuls. TM7: 1 min 30 sec / speed 4",
+      "cue": "Add most of the egg",
+      "text": "Add three quarters of {egg} in 3 additions, mixing after each until smooth. TM7: 30 sec / speed 4 each time",
       "timer": null
     },
     {
       "section": null,
       "cue": "Check the texture",
-      "text": "Lift the spatula: the dough should stretch into a V-shaped ribbon that slowly breaks, glossy and holding soft ridges like thick mayonnaise. If it snaps stiffly, add the reserved egg a spoonful at a time, mixing briefly after each.",
+      "text": "Lift the spatula: the dough should hang in a V that slowly breaks, glossy and firm enough to hold a peak. If it snaps off stiffly, add the remaining egg a spoonful at a time, mixing briefly, and stop as soon as it passes.",
       "timer": null
     },
     {
       "section": null,
-      "cue": "Fold in the cheese",
-      "text": "Add {gruyere} and {parmesan}. Mix just to distribute, without overworking. TM7: 15 sec / speed 3.5",
+      "cue": "Mix in the cheese",
+      "text": "Add {gruyere} and {parmesan}. Mix just to distribute. TM7: 15 sec / speed 3.5",
       "timer": null
     },
     {
       "section": null,
-      "cue": "Shape the gougères",
-      "text": "Spoon 4 cm mounds onto {2 tray} lined with baking paper, 4 cm apart. Smooth the points with a finger dipped in water so they do not burn.",
+      "cue": "Shape with two spoons",
+      "text": "Dip two spoons in water, scoop a heaped tablespoon of dough and push it off with the second spoon onto {3 sheet} of baking paper. Make tall mounds 3.5 cm wide, about 20 g each, 4 cm apart.",
       "timer": null
     },
     {
       "section": null,
-      "cue": "Finish the tops",
-      "text": "Optional: sprinkle a little flaky salt on each.",
+      "cue": "Smooth the tops",
+      "text": "Press down any points with a wet finger so they do not burn. If baking later, cover loosely with cling film and keep in the fridge.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Heat the oven",
+      "text": "Preheat the oven to 190 °C fan, with racks in the upper and lower thirds.",
       "timer": null
     },
     {
       "section": null,
       "cue": "Inflate the puffs",
-      "text": "Bake on the two racks. Do not open the door.",
+      "text": "Slide two sheets onto trays and bake both at once. Do not open the door.",
       "timer": 10
     },
     {
       "section": null,
       "cue": "Lower the heat",
-      "text": "Turn the oven down to 185 °C conventional, still without opening the door.",
+      "text": "Turn the oven down to 170 °C fan, still without opening the door.",
       "timer": 10
     },
     {
       "section": null,
-      "cue": "Vent and finish",
-      "text": "Open the door for 2 seconds to let the steam out, then bake until deep golden.",
-      "timer": 5
+      "cue": "Swap the trays",
+      "text": "Switch the two trays between racks, which also lets the steam out. Bake until deep golden and firm to the touch.",
+      "timer": 6
     },
     {
       "section": null,
       "cue": "Release the steam",
-      "text": "Take the trays out and pierce each puff on the side with a skewer.",
+      "text": "Pierce each puff on the side with a skewer. Serve warm.",
       "timer": null
     },
     {
       "section": null,
-      "cue": "Dry the puffs",
-      "text": "Turn the oven off and return the trays, door ajar, to dry.",
-      "timer": 5
-    },
-    {
-      "section": null,
-      "cue": "Serve",
-      "text": "Bring to the table while still warm.",
-      "timer": null
+      "cue": "Bake the last batch",
+      "text": "Bring the oven back to 190 °C fan and bake the remaining puffs the same way, on the middle rack.",
+      "timer": 26
     }
   ]
 }
