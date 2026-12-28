@@ -24,15 +24,23 @@
   "ingredients": [
     {
       "id": "espresso",
-      "amount": 240,
+      "amount": 160,
       "unit": "ml",
       "name": "strong espresso",
       "prep": null,
       "category": "pantry"
     },
     {
+      "id": "milk",
+      "amount": 120,
+      "unit": "ml",
+      "name": "milk",
+      "prep": null,
+      "category": "fridge"
+    },
+    {
       "id": "cocoa",
-      "amount": 30,
+      "amount": 15,
       "unit": "g",
       "name": "cocoa powder",
       "prep": null,
@@ -85,13 +93,21 @@
       "name": "savoiardi ladyfingers",
       "prep": null,
       "category": "pantry"
+    },
+    {
+      "id": "cream-serving",
+      "amount": 120,
+      "unit": "ml",
+      "name": "cream",
+      "prep": null,
+      "category": "fridge"
     }
   ],
   "steps": [
     {
       "section": "Coffee",
       "cue": "Brew the coffee",
-      "text": "Brew {espresso} first and let it cool.",
+      "text": "Brew {espresso}. Stir in {milk} and let it cool.",
       "timer": null
     },
     {
@@ -127,19 +143,25 @@
     {
       "section": "Assembly",
       "cue": "Prepare the ladyfingers",
-      "text": "Dip {savoiardi} one at a time into the coffee, about 1 second per side. Do not soak them, or they collapse.",
+      "text": "Dip {savoiardi} one at a time into the coffee, about 2 seconds per side. Keep the leftover coffee.",
       "timer": null
     },
     {
       "section": null,
       "cue": "Build the first layer",
-      "text": "Line the bottom of a 20×25 cm dish with a single layer of dipped ladyfingers. Spread half the cream over them and sift half of {cocoa} on top.",
+      "text": "Line the bottom of a 20×25 cm dish with half of the dipped ladyfingers. Spoon half of the leftover coffee evenly over them.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Cover with cream",
+      "text": "Spread half of the cream over them. Sift a third of {cocoa} on top.",
       "timer": null
     },
     {
       "section": null,
       "cue": "Build the second layer",
-      "text": "Repeat with another layer of dipped ladyfingers, then the remaining cream.",
+      "text": "Add the rest of the ladyfingers and spoon over the rest of the coffee. Spread the remaining cream on top.",
       "timer": null
     },
     {
@@ -152,6 +174,12 @@
       "section": "Serving",
       "cue": "Dust and serve",
       "text": "Just before serving, sift the rest of the cocoa over the top.",
+      "timer": null
+    },
+    {
+      "section": null,
+      "cue": "Add the cream",
+      "text": "Optional: pour a spoonful of cold {cream-serving} onto each plate, next to the tiramisu.",
       "timer": null
     }
   ]
