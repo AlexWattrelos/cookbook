@@ -113,7 +113,7 @@
     {
       "section": "Cream",
       "cue": "Cook the zabaione",
-      "text": "Put {sugar}, {marsala} and the yolks of {eggs} in the TM7 bowl. Cook until thick, pale and tripled in volume. TM7: 10 min / 75 °C / speed 4, butterfly",
+      "text": "Fit the butterfly in the TM7 bowl, then add {sugar}, {marsala} and the yolks of {eggs}. Cook until thick, pale and tripled in volume. TM7: 10 min / 75 °C / speed 4, butterfly",
       "timer": null
     },
     {
@@ -131,7 +131,7 @@
     {
       "section": null,
       "cue": "Loosen the mascarpone",
-      "text": "In another bowl, whisk a pinch of salt and {mascarpone} until just smooth. Whisk in a quarter of the zabaione.",
+      "text": "In a very large bowl, whisk a pinch of salt and {mascarpone} until just smooth. Whisk in a quarter of the zabaione.",
       "timer": null
     },
     {
