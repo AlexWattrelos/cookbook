@@ -11,6 +11,7 @@ const SHELL = [
   "index.html",
   "recipe.html",
   "app/styles.css",
+  "app/alarm.js",
   "app/format.js",
   "app/data.js",
   "app/recipe.js",

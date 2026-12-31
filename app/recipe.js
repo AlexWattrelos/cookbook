@@ -1,4 +1,5 @@
 // Recipe page: renders the recipe named by ?id= and drives servings, checklists and timers.
+import { armAlarm, startAlarm, stopAlarm } from "./alarm.js";
 import { loadData } from "./data.js";
 import { clock, formatMinutes, ingredientText, linkify, QUANTITY, quantityParts, scale } from "./format.js";
 
@@ -112,21 +113,7 @@ function updateAmounts() {
 
 // --- Timers ----------------------------------------------------------------
 
-let audio;
 const notifications = "Notification" in window;   // absent in a Safari tab on iOS, present once installed to the Home Screen
-
-function beep() {
-  for (let i = 0; i < 3; i++) {
-    const oscillator = audio.createOscillator(), gain = audio.createGain();
-    oscillator.connect(gain).connect(audio.destination);
-    oscillator.frequency.value = 880;
-    const at = audio.currentTime + i * 0.35;
-    gain.gain.setValueAtTime(0.4, at);
-    gain.gain.exponentialRampToValueAtTime(0.001, at + 0.25);
-    oscillator.start(at);
-    oscillator.stop(at + 0.25);
-  }
-}
 
 // iOS shows notifications only through the service worker; new Notification() is silent there.
 function notify(body) {
@@ -136,7 +123,8 @@ function notify(body) {
 
 function toggleTimer(button) {
   if (button.interval) return resetTimer(button);            // second tap cancels
-  audio = audio || new AudioContext();                        // created on a tap so the beep is allowed later
+  armAlarm();
+  keepAwake();                                                // a sleeping screen would pause the countdown
   if (notifications && Notification.permission === "default") Notification.requestPermission();
   const end = Date.now() + button.dataset.minutes * 60000;
   const tick = () => {
@@ -145,15 +133,28 @@ function toggleTimer(button) {
     if (left) return;
     clearInterval(button.interval);
     button.interval = null;
-    button.classList.replace("running", "done");
-    button.textContent = LABELS.done;
-    button.disabled = true;
-    beep();
+    button.classList.replace("running", "ringing");
+    button.textContent = LABELS.stop;
+    startAlarm();
     notify([button.dataset.cue, LABELS.done].filter(Boolean).join(SEPARATOR));
   };
   button.classList.add("running");
   button.interval = setInterval(tick, 250);
   tick();
+}
+
+// A tap anywhere silences the alarm and does nothing else: the ringing timer may be scrolled out of sight.
+function silence(event) {
+  const buttons = document.querySelectorAll(".timer.ringing");
+  if (!buttons.length) return;
+  event.preventDefault();
+  event.stopPropagation();
+  stopAlarm();
+  for (const button of buttons) {
+    button.classList.replace("ringing", "done");
+    button.textContent = LABELS.done;
+    button.disabled = true;
+  }
 }
 
 function resetTimer(button) {
@@ -212,7 +213,7 @@ for (const key of ["shopping", "mise"]) {
 }
 tally();
 
-// The screen stays awake from "Start cooking" on; the OS drops the lock when the app goes to the background, so it is taken again on return.
+// The screen stays awake from "Start cooking" or the first timer on; the OS drops the lock when the app goes to the background, so it is taken again on return.
 let wakeLock = null;
 async function keepAwake() {
   if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen").catch(() => null);
@@ -230,6 +231,7 @@ document.addEventListener("change", event => {
   const { key } = event.target.dataset;
   if (key) { write(key, event.target.checked ? "1" : null); tally(); }
 });
+document.addEventListener("click", silence, true);
 document.addEventListener("click", event => {
   if (event.target.closest(".minus")) return setServings(servings - 1);
   if (event.target.closest(".plus")) return setServings(servings + 1);

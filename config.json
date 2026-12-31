@@ -341,6 +341,7 @@
     "none": "No recipes match",
     "cook": "Start cooking",
     "done": "Done",
+    "stop": "Stop",
     "fewer": "Fewer servings",
     "more": "More servings",
     "star": "Star",

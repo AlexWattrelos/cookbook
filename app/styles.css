@@ -205,9 +205,9 @@ h3 {
 }
 .timer::before { content: "\25B6\FE0E"; font-size: 10px; color: var(--secondary);   /* text glyph, never the emoji face */ }
 .timer::after { content: ""; position: absolute; inset: -7px; }   /* 40px hit area */
-.timer.running { background: var(--ink); color: var(--on-black); }
+.timer.running, .timer.ringing { background: var(--ink); color: var(--on-black); }
 .timer.done { background: var(--ink); color: var(--on-black); cursor: default; }
-.timer.done::before { content: none; }
+.timer.ringing::before, .timer.done::before { content: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

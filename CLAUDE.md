@@ -14,6 +14,7 @@ Every push to `main` deploys `dist/` to GitHub Pages. Installable on iPhone as a
 - `scripts/build.mjs` — writes `dist/`: shells, `app/`, `images/`, `icons/`, `config.json`, `data/recipes.json` (the bundle of all recipes) and `sw.js` stamped with the deploy version, so every push updates installed phones.
 - `index.html` + `app/home.js` — home: recipes grouped by course in config order, search, filters by course, tag and status.
 - `recipe.html?id=<id>` + `app/recipe.js` — recipe page: servings, shopping list, mise en place, steps with cues and timers.
+- `app/alarm.js` — the sound a finished timer makes, ringing until a tap anywhere stops it.
 - `app/format.js` — pure formatting (scaling, rounding, kg/l, fractions, plurals, clock). `app/data.js` — loads `config.json` and the bundle.
 - `app/styles.css` — tokens and all styles. `app/pwa.js`, `sw.js`, `manifest.webmanifest`, `icons/` — PWA.
 - `mockup/pot-au-feu.html` — the approved reference for the recipe page; `app/` is its port. Do not restyle.
