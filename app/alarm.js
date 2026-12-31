@@ -1,18 +1,23 @@
 // The kitchen alarm: rings until stopped.
-const PULSE = { seconds: 0.12, every: 0.2, count: 4, tones: [2100, 2600] };   // the range small speakers play loudest and ears hear best
-const LOOP_SECONDS = 1.2;   // four pulses, then a short silence
+// A counter bell, struck once per loop. Partials: [frequency ratio, level, seconds to fade].
+const BELL = { frequency: 1319, partials: [[1, 1, 1.6], [2.76, 0.5, 0.8], [5.4, 0.25, 0.4]], seconds: 1.6, pause: 3 };
+const ATTACK = 0.003, RELEASE = 0.05;   // seconds; a sound that starts or ends abruptly clicks
+const DRIVE = 1.6;                      // thickens the sound so it carries across a kitchen
 
 let audio, ringing = null;
 
-// One loop of the alarm as samples: full-scale square waves, the loudest signal a speaker can be sent.
+// One loop of the alarm as samples: the strike at full volume, then the pause.
 export function alarmSamples(sampleRate) {
-  const samples = new Float32Array(Math.round(sampleRate * LOOP_SECONDS));
-  for (let i = 0; i < samples.length; i++) {
-    const time = i / sampleRate, pulse = Math.floor(time / PULSE.every);
-    if (pulse >= PULSE.count || time - pulse * PULSE.every >= PULSE.seconds) continue;
-    samples[i] = Math.sin(2 * Math.PI * PULSE.tones[pulse % PULSE.tones.length] * time) >= 0 ? 1 : -1;
+  const samples = new Float32Array(Math.round(sampleRate * (BELL.seconds + BELL.pause)));
+  for (let i = 0; i < sampleRate * BELL.seconds; i++) {
+    const time = i / sampleRate;
+    const envelope = Math.min(1, time / ATTACK, (BELL.seconds - time) / RELEASE);
+    for (const [ratio, level, fade] of BELL.partials) {
+      samples[i] += envelope * level * Math.sin(2 * Math.PI * BELL.frequency * ratio * time) * Math.exp(-4 * time / fade);
+    }
   }
-  return samples;
+  const peak = samples.reduce((highest, sample) => Math.max(highest, Math.abs(sample)), 0);
+  return samples.map(sample => Math.tanh(DRIVE * sample / peak) / Math.tanh(DRIVE));
 }
 
 // "playback" sounds in silent mode but pauses music, so it is held only while ringing. Safari only.
